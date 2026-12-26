@@ -1,0 +1,23 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: ai-eval-platform-java
+  datasource:
+    url: ${app.database-url}
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      connection-init-sql: PRAGMA journal_mode=WAL;
+      maximum-pool-size: 5
+
+app:
+  database-url: ${DATABASE_URL:jdbc:sqlite:../backend/eval_platform.db}
+  upload-dir: ${UPLOAD_DIR:../backend/uploads}
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.aieval.platform.persistence.entity
+  configuration:
+    map-underscore-to-camel-case: true
