@@ -14,7 +14,7 @@ spring:
 app:
   database-url: ${DATABASE_URL:jdbc:sqlite:../backend/eval_platform.db}
   upload-dir: ${UPLOAD_DIR:../backend/uploads}
-  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  cors-origins: ${CORS_ORIGINS:http://localhost:*,http://127.0.0.1:*}
 
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
